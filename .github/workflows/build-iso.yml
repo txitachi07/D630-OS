@@ -1,0 +1,46 @@
+name: Build D630 OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'auto/**'
+      - 'config/**'
+      - '.github/workflows/build-iso.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
+
+      - name: Build live ISO
+        run: |
+          sudo lb config
+          sudo lb build
+
+      - name: Find ISO
+        id: iso
+        run: |
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          echo "path=$ISO" >> "$GITHUB_OUTPUT"
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: d630-os-live-amd64
+          path: ${{ steps.iso.outputs.path }}
+          if-no-files-found: error
+          retention-days: 14
