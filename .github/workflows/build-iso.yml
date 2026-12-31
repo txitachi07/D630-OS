@@ -27,7 +27,7 @@ jobs:
 
       - name: Build live ISO
         run: |
-          sudo lb config
+          sudo sh ./auto/config
           sudo lb build
 
       - name: Find ISO
