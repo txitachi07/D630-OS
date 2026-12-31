@@ -1,0 +1,57 @@
+# Live system essentials
+live-boot
+live-config
+live-config-systemd
+sudo
+locales
+keyboard-configuration
+
+# Lightweight desktop
+xfce4
+xfce4-terminal
+xfce4-whiskermenu-plugin
+lightdm
+lightdm-gtk-greeter
+thunar
+thunar-volman
+tumbler
+gvfs
+udisks2
+policykit-1
+network-manager
+network-manager-gnome
+wpasupplicant
+
+# Graphics and firmware
+xserver-xorg
+xserver-xorg-video-nouveau
+mesa-utils
+firmware-linux
+firmware-misc-nonfree
+
+# Everyday applications
+firefox-esr
+mousepad
+ristretto
+file-roller
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-power-manager
+pavucontrol
+pipewire
+wireplumber
+alsa-utils
+fonts-dejavu
+fonts-liberation
+wget
+curl
+nano
+htop
+zip
+unzip
+rsync
+
+# Useful system tools
+pciutils
+usbutils
+lshw
