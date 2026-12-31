@@ -7,7 +7,6 @@ lb config noauto \
   --distribution trixie \
   --archive-areas "main contrib non-free non-free-firmware" \
   --binary-images iso-hybrid \
-  --bootloaders "syslinux grub-efi" \
   --debian-installer false \
   --iso-application "D630 OS" \
   --iso-publisher "D630 OS Project" \
