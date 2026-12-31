@@ -15,20 +15,23 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
     timeout-minutes: 90
     steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git live-build debootstrap xorriso squashfs-tools
+
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Install live-build
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
-
       - name: Build live ISO
         run: |
-          sudo sh ./auto/config
-          sudo lb build
+          sh ./auto/config
+          lb build
 
       - name: Find ISO
         id: iso
